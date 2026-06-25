@@ -1,18 +1,29 @@
 const cart = {
+  parseCart() {
+    if (typeof window !== "undefined") {
+      const storedCart = localStorage.getItem('cart')
+      if (storedCart) {
+        try {
+          return JSON.parse(storedCart)
+        } catch (err) {
+          console.error('Invalid cart JSON in localStorage, clearing cart:', err)
+          localStorage.removeItem('cart')
+          return []
+        }
+      }
+    }
+    return []
+  },
   itemTotal() {
     if (typeof window !== "undefined") {
-      if (localStorage.getItem('cart')) {
-        return JSON.parse(localStorage.getItem('cart')).length
-      }
+      return this.parseCart().length
     }
     return 0
   },
   addItem(item, cb) {
     let cart = []
     if (typeof window !== "undefined") {
-      if (localStorage.getItem('cart')) {
-        cart = JSON.parse(localStorage.getItem('cart'))
-      }
+      cart = this.parseCart()
       cart.push({
         product: item,
         quantity: 1,
@@ -25,27 +36,23 @@ const cart = {
   updateCart(itemIndex, quantity) {
     let cart = []
     if (typeof window !== "undefined") {
-      if (localStorage.getItem('cart')) {
-        cart = JSON.parse(localStorage.getItem('cart'))
+      cart = this.parseCart()
+      if (cart[itemIndex]) {
+        cart[itemIndex].quantity = quantity
       }
-      cart[itemIndex].quantity = quantity
       localStorage.setItem('cart', JSON.stringify(cart))
     }
   },
   getCart() {
     if (typeof window !== "undefined") {
-      if (localStorage.getItem('cart')) {
-        return JSON.parse(localStorage.getItem('cart'))
-      }
+      return this.parseCart()
     }
     return []
   },
   removeItem(itemIndex) {
     let cart = []
     if (typeof window !== "undefined") {
-      if (localStorage.getItem('cart')) {
-        cart = JSON.parse(localStorage.getItem('cart'))
-      }
+      cart = this.parseCart()
       cart.splice(itemIndex, 1)
       localStorage.setItem('cart', JSON.stringify(cart))
     }

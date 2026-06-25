@@ -10,8 +10,9 @@ const create = async (params, credentials, order, token) => {
         body: JSON.stringify({order: order, token:token})
       })
       return response.json()
-    }catch(err) {
-      console.log(err)
+    } catch(err) {
+      console.error(err)
+      return { error: err.message || 'Network request failed' }
     }
 }
 
@@ -26,8 +27,9 @@ const listByShop = async (params, credentials, signal) => {
       }
     })
     return response.json()
-  }catch(err){
-    console.log(err)
+  } catch(err){
+    console.error(err)
+    return { error: err.message || 'Network request failed' }
   }
 }
 
@@ -44,7 +46,8 @@ const update = async (params, credentials, product) => {
     })
     return response.json()
   } catch(err){
-    console.log(err)
+    console.error(err)
+    return { error: err.message || 'Network request failed' }
   }
 }
 
@@ -60,8 +63,9 @@ const cancelProduct = async (params, credentials, product) => {
       body: JSON.stringify(product)
     })
     return response.json()
-  }catch(err){
-    console.log(err)
+  } catch(err){
+    console.error(err)
+    return { error: err.message || 'Network request failed' }
   }
 }
 
@@ -78,7 +82,8 @@ const processCharge = async (params, credentials, product) => {
     })
     return response.json()
   } catch(err) {
-    console.log(err)
+    console.error(err)
+    return { error: err.message || 'Network request failed' }
   }
 }
 
@@ -89,8 +94,9 @@ const getStatusValues = async (signal) => {
       signal: signal
     })
     return response.json()
-  }catch(err) { 
-    console.log(err)
+  } catch(err) { 
+    console.error(err)
+    return { error: err.message || 'Network request failed' }
   }
 }
 
@@ -105,8 +111,9 @@ const listByUser = async (params, credentials, signal) => {
       }
     })
     return response.json()
-  }catch(err) {
-    console.log(err)
+  } catch(err) {
+    console.error(err)
+    return { error: err.message || 'Network request failed' }
   }
 }
 
@@ -118,7 +125,8 @@ const read = async (params, credentials, signal) => {
     })
     return response.json()
   } catch(err) {
-    console.log(err)
+    console.error(err)
+    return { error: err.message || 'Network request failed' }
   }
 }
 

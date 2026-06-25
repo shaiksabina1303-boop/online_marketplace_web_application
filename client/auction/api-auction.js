@@ -10,7 +10,8 @@ const create = async (params, credentials, auction) => {
     })
       return response.json()
     } catch(err) { 
-      console.log(err)
+      console.error(err)
+      return { error: err.message || 'Network request failed' }
     }
 }
 
@@ -21,8 +22,9 @@ const listOpen = async (signal) => {
       signal: signal
     })
     return response.json()
-  }catch(err) {
-    console.log(err)
+  } catch(err) {
+    console.error(err)
+    return { error: err.message || 'Network request failed' }
   }
 }
 
@@ -37,8 +39,9 @@ const listBySeller = async (params, credentials, signal) => {
       }
     })
     return response.json()
-  }catch(err){
-    console.log(err)
+  } catch(err){
+    console.error(err)
+    return { error: err.message || 'Network request failed' }
   }
 }
 
@@ -53,8 +56,9 @@ const listByBidder = async (params, credentials, signal) => {
       }
     })
     return response.json()
-  }catch(err){
-    console.log(err)
+  } catch(err){
+    console.error(err)
+    return { error: err.message || 'Network request failed' }
   }
 }
 
@@ -65,8 +69,9 @@ const read = async (params, signal) => {
       signal: signal,
     })
     return response.json()
-  }catch(err) {
-    console.log(err)
+  } catch(err) {
+    console.error(err)
+    return { error: err.message || 'Network request failed' }
   }
 }
 
@@ -82,7 +87,8 @@ const update = async (params, credentials, auction) => {
     })
     return response.json()
   } catch(err) {
-    console.log(err)
+    console.error(err)
+    return { error: err.message || 'Network request failed' }
   }
 }
 
@@ -98,7 +104,8 @@ const remove = async (params, credentials) => {
     })
     return response.json()
   } catch(err) {
-    console.log(err)
+    console.error(err)
+    return { error: err.message || 'Network request failed' }
   }
 }
 

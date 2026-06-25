@@ -15,64 +15,85 @@ import AddToCart from './../cart/AddToCart'
 
 const useStyles = makeStyles(theme => ({
   root: theme.mixins.gutters({
-    padding: theme.spacing(1),
+    padding: theme.spacing(2),
     paddingBottom: 24,
-    backgroundColor: '#80808024'
+    backgroundColor: '#f8fafc'
   }),
   title: {
     margin: `${theme.spacing(4)}px 0 ${theme.spacing(2)}px`,
     color: theme.palette.openTitle,
-    fontSize: '1.1em'
+    fontSize: '1.2em',
+    fontWeight: 700
   },
   viewButton: {
     verticalAlign: 'middle'
   },
   card: {
     width: '100%',
-    display: 'inline-flex'
+    display: 'flex',
+    margin: `${theme.spacing(1)}px 0`,
+    borderRadius: theme.spacing(2),
+    overflow: 'hidden',
+    boxShadow: '0 18px 45px rgba(15, 23, 42, 0.08)',
+    transition: 'transform 0.25s ease, box-shadow 0.25s ease',
+    '&:hover': {
+      transform: 'translateY(-4px)',
+      boxShadow: '0 24px 50px rgba(15, 23, 42, 0.14)'
+    }
   },
   details: {
-    display: 'inline-block',
-    width: "100%"
+    display: 'flex',
+    flexDirection: 'column',
+    width: '100%'
   },
   content: {
     flex: '1 0 auto',
-    padding: '16px 8px 0px'
+    padding: '18px 16px 16px'
   },
   cover: {
-    width: '65%',
-    height: 130,
-    margin: '8px'
+    width: '35%',
+    minWidth: 150,
+    height: 160,
+    margin: theme.spacing(1.5),
+    borderRadius: theme.spacing(1.5),
+    objectFit: 'cover'
   },
   controls: {
-    marginTop: '8px'
+    marginTop: '12px',
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center'
   },
   date: {
-    color: 'rgba(0, 0, 0, 0.4)'
+    color: 'rgba(15, 23, 42, 0.55)'
   },
   icon: {
     verticalAlign: 'sub'
   },
   iconButton: {
-    width: '28px',
-    height: '28px'
+    width: '32px',
+    height: '32px'
   },
   productTitle: {
-    fontSize: '1.15em',
-    marginBottom: '5px'
+    fontSize: '1.2em',
+    marginBottom: '6px',
+    fontWeight: 700
   },
   subheading: {
-    color: 'rgba(88, 114, 128, 0.67)'
+    color: 'rgba(88, 114, 128, 0.75)',
+    marginBottom: theme.spacing(0.5)
   },
   actions: {
-    float: 'right',
-    marginRight: '6px'
+    display: 'flex',
+    alignItems: 'center',
+    gap: theme.spacing(1)
   },
   price: {
-    display: 'inline',
-    lineHeight: '3',
+    display: 'inline-block',
+    lineHeight: '1.5',
     paddingLeft: '8px',
-    color: theme.palette.text.secondary
+    color: theme.palette.text.secondary,
+    fontWeight: 700
   }
 }))
 

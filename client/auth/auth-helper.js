@@ -5,10 +5,16 @@ const auth = {
     if (typeof window == "undefined")
       return false
 
-    if (sessionStorage.getItem('jwt'))
-      return JSON.parse(sessionStorage.getItem('jwt'))
-    else
+    const jwt = sessionStorage.getItem('jwt')
+    if (!jwt) return false
+
+    try {
+      return JSON.parse(jwt)
+    } catch (err) {
+      console.error('Invalid JWT in sessionStorage, clearing it:', err)
+      sessionStorage.removeItem('jwt')
       return false
+    }
   },
   authenticate(jwt, cb) {
     if (typeof window !== "undefined")
@@ -26,12 +32,19 @@ const auth = {
   },
   updateUser(user, cb) {
     if(typeof window !== "undefined"){
-      if(sessionStorage.getItem('jwt')){
-         let auth = JSON.parse(sessionStorage.getItem('jwt'))
-         auth.user = user
-         sessionStorage.setItem('jwt', JSON.stringify(auth))
-         cb()
-       }
+      const jwt = sessionStorage.getItem('jwt')
+      if (jwt) {
+        try {
+          let auth = JSON.parse(jwt)
+          auth.user = user
+          sessionStorage.setItem('jwt', JSON.stringify(auth))
+          cb()
+        } catch (err) {
+          console.error('Invalid JWT while updating user, clearing auth:', err)
+          sessionStorage.removeItem('jwt')
+          cb()
+        }
+      }
     }
   }
 }

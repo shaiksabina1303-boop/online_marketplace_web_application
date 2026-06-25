@@ -8,17 +8,31 @@ import stripe from 'stripe'
 const myStripe = stripe(config.stripe_test_secret_key)
 
 const create = async (req, res) => {
-  const user = new User(req.body)
+  // Validate request body
+  if (!req.body.name || !req.body.email || !req.body.password) {
+    return res.status(400).json({
+      error: 'Name, email, and password are required'
+    })
+  }
+
+  const userData = {
+    name: req.body.name.trim(),
+    email: req.body.email.trim().toLowerCase(),
+    seller: req.body.seller || false
+  }
+  const user = new User(userData)
+  user.password = req.body.password
   try {
     const result = await user.save()
-    console.log('User created successfully:', result._id)
+    console.log('User created successfully:', result._id, result.email)
     return res.status(200).json({
-      message: "Successfully signed up!"
+      message: "Successfully signed up!",
+      user: { _id: result._id, name: result.name, email: result.email, seller: result.seller }
     })
   } catch (err) {
-    console.error('Error creating user:', err)
+    console.error('Error creating user:', err.message)
     return res.status(400).json({
-      error: errorHandler.getErrorMessage(err)
+      error: errorHandler.getErrorMessage(err) || err.message
     })
   }
 }

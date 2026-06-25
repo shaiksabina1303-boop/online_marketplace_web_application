@@ -165,10 +165,24 @@ export default function Signup() {
   }
 
   const clickSubmit = () => {
+    // Client-side validation
+    if (!values.name || values.name.trim() === '') {
+      setValues({ ...values, error: 'Name is required' })
+      return
+    }
+    if (!values.email || values.email.trim() === '') {
+      setValues({ ...values, error: 'Email is required' })
+      return
+    }
+    if (!values.password || values.password.length < 6) {
+      setValues({ ...values, error: 'Password must be at least 6 characters' })
+      return
+    }
+
     const user = {
-      name: values.name || undefined,
-      email: values.email || undefined,
-      password: values.password || undefined,
+      name: values.name.trim(),
+      email: values.email.trim().toLowerCase(),
+      password: values.password,
       seller: values.userType === 'seller'
     }
     create(user).then((data) => {

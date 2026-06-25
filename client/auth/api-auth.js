@@ -11,7 +11,8 @@ const signin = async (user) => {
     })
     return await response.json()
   } catch(err) {
-    console.log(err)
+    console.error(err)
+    return { error: err.message || 'Network request failed' }
   }
 }
 
@@ -20,7 +21,8 @@ const signout = async () => {
     let response = await fetch('/auth/signout/', { method: 'GET' })
     return await response.json()
   } catch(err) {
-    console.log(err)
+    console.error(err)
+    return { error: err.message || 'Network request failed' }
   }
 }
 

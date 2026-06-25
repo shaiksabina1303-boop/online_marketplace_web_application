@@ -14,7 +14,8 @@ const create = async (params, credentials, bid) => {
     })
     return response.json()
   } catch(err) {
-    console.log(err)
+    console.error(err)
+    return { error: err.message || 'Network request failed' }
   }
 }
 
@@ -26,7 +27,8 @@ const listByAuction = async (params, signal) => {
     })
     return response.json()
   } catch(err) {
-    console.log(err)
+    console.error(err)
+    return { error: err.message || 'Network request failed' }
   }
 }
 

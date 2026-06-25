@@ -21,24 +21,27 @@ import AccountCircleIcon from '@material-ui/icons/AccountCircle'
 
 const useStyles = makeStyles(theme => ({
   appBar: {
-    background: `linear-gradient(135deg, ${theme.palette.primary.main} 0%, ${theme.palette.primary.dark} 100%)`,
-    boxShadow: '0 2px 8px rgba(0, 0, 0, 0.15)'
+    background: 'rgba(15, 23, 42, 0.95)',
+    backdropFilter: 'blur(12px)',
+    borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+    boxShadow: '0 12px 30px rgba(0, 0, 0, 0.12)'
   },
   toolbar: {
     justifyContent: 'space-between'
   },
   brand: {
-    fontWeight: 700,
-    fontSize: '1.3rem',
+    fontWeight: 800,
+    fontSize: '1.35rem',
     display: 'flex',
     alignItems: 'center',
     gap: theme.spacing(1),
     textDecoration: 'none',
-    color: 'white'
+    color: 'white',
+    letterSpacing: '0.02em'
   },
   navLinks: {
     display: 'flex',
-    gap: theme.spacing(1),
+    gap: theme.spacing(1.5),
     alignItems: 'center',
     [theme.breakpoints.down('sm')]: {
       display: 'none'
@@ -47,13 +50,14 @@ const useStyles = makeStyles(theme => ({
   navButton: {
     color: 'white !important',
     textTransform: 'capitalize',
-    fontWeight: 500,
+    fontWeight: 600,
     fontSize: '0.95rem',
-    padding: '8px 12px',
-    transition: 'all 0.3s ease',
+    padding: '10px 16px',
+    transition: 'all 0.25s ease',
+    borderRadius: 30,
     position: 'relative',
     '&:hover': {
-      backgroundColor: 'rgba(255, 255, 255, 0.1)',
+      backgroundColor: 'rgba(255, 255, 255, 0.14)',
       '&::after': {
         width: '100%'
       }
@@ -65,12 +69,12 @@ const useStyles = makeStyles(theme => ({
       left: 0,
       width: 0,
       height: 2,
-      backgroundColor: '#b2ff59',
-      transition: 'width 0.3s ease'
+      backgroundColor: theme.palette.secondary.main,
+      transition: 'width 0.25s ease'
     }
   },
   activeNavButton: {
-    backgroundColor: 'rgba(255, 255, 255, 0.15)',
+    backgroundColor: 'rgba(255, 255, 255, 0.18)',
     '&::after': {
       width: '100%'
     }
@@ -88,8 +92,8 @@ const useStyles = makeStyles(theme => ({
     position: 'relative'
   },
   badge: {
-    backgroundColor: '#b2ff59',
-    color: '#000'
+    backgroundColor: theme.palette.secondary.main,
+    color: theme.palette.secondary.contrastText
   },
   authButtons: {
     display: 'flex',
@@ -99,25 +103,27 @@ const useStyles = makeStyles(theme => ({
     }
   },
   signupButton: {
-    backgroundColor: '#b2ff59',
-    color: '#000 !important',
+    backgroundColor: theme.palette.secondary.main,
+    color: theme.palette.secondary.contrastText + ' !important',
     fontWeight: 600,
     textTransform: 'capitalize',
-    borderRadius: '4px',
+    borderRadius: '28px',
+    padding: '10px 18px',
+    boxShadow: '0 8px 16px rgba(251, 191, 36, 0.16)',
     '&:hover': {
-      backgroundColor: '#b2ff59',
-      boxShadow: '0 4px 8px rgba(0, 0, 0, 0.2)'
+      backgroundColor: theme.palette.secondary.dark
     }
   },
   signinButton: {
     color: 'white !important',
     textTransform: 'capitalize',
     fontWeight: 500,
-    border: '1px solid rgba(255, 255, 255, 0.5)',
-    borderRadius: '4px',
+    border: '1px solid rgba(255, 255, 255, 0.42)',
+    borderRadius: '28px',
+    padding: '10px 18px',
     '&:hover': {
       backgroundColor: 'rgba(255, 255, 255, 0.1)',
-      border: '1px solid rgba(255, 255, 255, 0.8)'
+      border: '1px solid rgba(255, 255, 255, 0.72)'
     }
   },
   menuButton: {
@@ -158,13 +164,16 @@ const MenuComponent = withRouter(({history}) => {
     handleMenuClose()
   }
 
+  const authData = auth.isAuthenticated()
+  const isSeller = authData && authData.user && authData.user.seller
+
   return (
     <AppBar position="static" className={classes.appBar}>
       <Toolbar className={classes.toolbar}>
         {/* Brand */}
         <Link to="/" className={classes.brand}>
           <StoreIcon fontSize="large" />
-          MERN Marketplace
+          Bid Basket
         </Link>
 
         {/* Navigation Links */}
@@ -204,7 +213,7 @@ const MenuComponent = withRouter(({history}) => {
             </IconButton>
           </Link>
 
-          {!auth.isAuthenticated() && (
+          {!authData && (
             <Box className={classes.authButtons}>
               <Link to="/signup">
                 <Button className={classes.signupButton}>
@@ -219,7 +228,7 @@ const MenuComponent = withRouter(({history}) => {
             </Box>
           )}
 
-          {auth.isAuthenticated() && (
+          {authData && (
             <>
               <IconButton 
                 aria-label="User Menu" 
@@ -240,7 +249,7 @@ const MenuComponent = withRouter(({history}) => {
                 <MenuItem component={Link} to="/auctions/all" onClick={handleMenuClose} className={classes.menuItem}>
                   Auctions
                 </MenuItem>
-                {auth.isAuthenticated().user.seller && (
+                {isSeller && (
                   <>
                     <MenuItem component={Link} to="/seller/shops" onClick={handleMenuClose} className={classes.menuItem}>
                       <StoreIcon style={{marginRight: '8px'}} /> My Shops
@@ -250,7 +259,7 @@ const MenuComponent = withRouter(({history}) => {
                     </MenuItem>
                   </>
                 )}
-                <MenuItem component={Link} to={"/user/" + auth.isAuthenticated().user._id} onClick={handleMenuClose} className={classes.menuItem}>
+                <MenuItem component={Link} to={"/user/" + (authData && authData.user ? authData.user._id : '')} onClick={handleMenuClose} className={classes.menuItem}>
                   <AccountCircleIcon style={{marginRight: '8px'}} /> My Profile
                 </MenuItem>
                 <MenuItem onClick={handleSignOut} className={classes.menuItem}>

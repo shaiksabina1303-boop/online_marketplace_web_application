@@ -11,7 +11,8 @@ const create = async (user) => {
       })
     return await response.json()
   } catch(err) {
-    console.log(err)
+    console.error(err)
+    return { error: err.message || 'Network request failed' }
   }
 }
 
@@ -23,7 +24,8 @@ const list = async (signal) => {
     })
     return await response.json()
   } catch(err) {
-    console.log(err)
+    console.error(err)
+    return { error: err.message || 'Network request failed' }
   }
 }
 
@@ -40,7 +42,8 @@ const read = async (params, credentials, signal) => {
     })
     return await response.json()
   } catch(err) {
-    console.log(err)
+    console.error(err)
+    return { error: err.message || 'Network request failed' }
   }
 }
 
@@ -57,7 +60,8 @@ const update = async (params, credentials, user) => {
     })
     return await response.json()
   } catch(err) {
-    console.log(err)
+    console.error(err)
+    return { error: err.message || 'Network request failed' }
   }
 }
 
@@ -73,7 +77,8 @@ const remove = async (params, credentials) => {
     })
     return await response.json()
   } catch(err) {
-    console.log(err)
+    console.error(err)
+    return { error: err.message || 'Network request failed' }
   }
 }
 
@@ -91,7 +96,8 @@ const stripeUpdate = async (params, credentials, auth_code, signal) => {
     })
     return await response.json()
   } catch(err) {
-    console.log(err)
+    console.error(err)
+    return { error: err.message || 'Network request failed' }
   }
 }
 
